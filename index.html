@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glassmorphism Task Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass-input {
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .glass-input:focus {
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+        .priority-urgent { border-left: 3px solid #ef4444; }
+        .priority-high { border-left: 3px solid #f59e0b; }
+        .priority-medium { border-left: 3px solid #3b82f6; }
+        .priority-low { border-left: 3px solid #10b981; }
+    </style>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-5">
+
+    <div class="bg-white/10 backdrop-blur-lg border border-white/20 p-8 rounded-2xl w-full max-w-md shadow-2xl">
+        <div class="flex justify-between items-center mb-4">
+            <h2 class="text-3xl font-bold text-white">Tasks</h2>
+            <button onclick="clearCompleted()" class="text-xs text-gray-400 hover:text-red-400 transition">Clear Completed</button>
+        </div>
+
+        <div class="flex flex-col gap-2 mb-6">
+            <div class="flex gap-2">
+                <input type="text" id="taskInput" placeholder="Add a new task..." 
+                       class="glass-input w-full bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white outline-none focus:border-blue-400 transition">
+            </div>
+            <div class="flex gap-2">
+                <select id="prioritySelect" class="glass-input bg-black/20 border border-white/10 rounded-lg px-4 py-2 text-white outline-none focus:border-blue-400 transition flex-1">
+                    <option value="low">Low</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="high">High</option>
+                    <option value="urgent">Urgent</option>
+                </select>
+                <button id="addBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg font-medium transition flex items-center justify-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <ul id="taskList" class="space-y-3 max-h-96 overflow-y-auto pr-2 custom-scrollbar"></ul>
+    </div>
+
+    <style>
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+    </style>
+
+    <script src="app.js"></script>
+</body>
+</html>
